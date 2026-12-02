@@ -1,11 +1,14 @@
 # TuringTec Agent Studio — Bilingual (EN + ES) Production B2B AI Agents, MCP Servers & n8n Kits
 
+> Open-core developer toolkit, interactive ROI calculators, and production-ready AI Agent blueprints (WhatsApp Voice Receptionists, AWS FinOps & LLM Token Auditors, n8n Workflow Packs, and Apify Dual-Mode MCP Servers).
+
+- Live B2B WhatsApp AI Employees Platform: https://turingagentes.com/
 - English Storefront (4 Live Sandboxes): https://gabhack.github.io/turingtec-agent-studio/
 - Spanish Storefront (4 Demos en Vivo): https://gabhack.github.io/turingtec-agent-studio/es/
-- Gumroad Official Store ($39–$99 Kits): https://gabbler407.gumroad.com/
-- Open-Core AWS FinOps CLI + MCP: https://github.com/gabhack/aws-finops-guard
-- Apify Dual-Mode MCP Suite: https://github.com/gabhack/apify-cloud-mcp-suite
-- CloudCert Lab Simulator: https://gabhack.github.io/cloudcert-lab/
+- Gumroad Official Store ($19.99–$99 Kits): https://gabbler407.gumroad.com/
+- Open-Core AWS FinOps CLI + MCP (Quickstart: `git clone https://github.com/gabhack/aws-finops-guard && python3 -m aws_finops_guard --demo`): https://github.com/gabhack/aws-finops-guard
+- Apify Dual-Mode MCP Suite (11 Cloud & AI Blueprints): https://github.com/gabhack/apify-cloud-mcp-suite
+- CloudCert Lab Simulator (11 Certs / 2,860 Scenarios): https://gabhack.github.io/cloudcert-lab/
 
 ## Vertical Solutions (EN & ES)
 - [Clinic WhatsApp & Voice Receptionist (EN)](https://gabhack.github.io/turingtec-agent-studio/solutions/clinic-whatsapp-voice-agent/) | [Español](https://gabhack.github.io/turingtec-agent-studio/es/solutions/clinic-whatsapp-voice-agent/)
