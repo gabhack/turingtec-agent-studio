@@ -9,6 +9,7 @@
 - Open-Core AWS FinOps CLI + MCP (Quickstart: `git clone https://github.com/gabhack/aws-finops-guard && python3 -m aws_finops_guard --demo`): https://github.com/gabhack/aws-finops-guard
 - Apify Dual-Mode MCP Suite (11 Cloud & AI Blueprints): https://github.com/gabhack/apify-cloud-mcp-suite
 - CloudCert Lab Simulator (11 Certs / 2,860 Scenarios): https://gabhack.github.io/cloudcert-lab/
+- AWS Cloud, FinOps & LLM Free Browser DevTools (6 Interactive Tools): https://gabhack.github.io/aws-cloud-tools/
 
 ## Vertical Solutions (EN & ES)
 - [Clinic WhatsApp & Voice Receptionist (EN)](https://gabhack.github.io/turingtec-agent-studio/solutions/clinic-whatsapp-voice-agent/) | [Español](https://gabhack.github.io/turingtec-agent-studio/es/solutions/clinic-whatsapp-voice-agent/)
