@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AWS FinOps &amp; LLM Token Guard: CLI Open-Core + Servidor MCP con Parches Terraform | TuringTec Agent Studio</title>
   <meta name="description" content="Audita desperdicio en AWS (EBS, NAT Gateways, EIPs, RDS ocioso) y tokens Bedrock/OpenAI/Gemini en local por CLI o MCP en Claude/Cursor con parches Terraform automáticos." />
-  <link rel="canonical" href="https://turingagentes.com/studio/es/solutions/aws-finops-guardrails-mcp/" />
+  <link rel="canonical" href="https://gabhack.github.io/turingtec-agent-studio/es/solutions/aws-finops-guardrails-mcp/" />
   <link rel="alternate" hreflang="en" href="https://gabhack.github.io/turingtec-agent-studio/solutions/aws-finops-guardrails-mcp/" />
   <link rel="alternate" hreflang="es" href="https://gabhack.github.io/turingtec-agent-studio/es/solutions/aws-finops-guardrails-mcp/" />
   <link rel="alternate" hreflang="x-default" href="https://gabhack.github.io/turingtec-agent-studio/solutions/aws-finops-guardrails-mcp/" />
@@ -32,23 +32,8 @@
     })();
   </script>
   <script src="https://gumroad.com/js/gumroad.js" defer></script>
+  <script src="../../../turing-pricing.js" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TuringTec Agent Studio", "item": "https://gabhack.github.io/turingtec-agent-studio/es/"}, {"@type": "ListItem", "position": 2, "name": "Auditor FinOps AWS y Tokens LLM (MCP)", "item": "https://gabhack.github.io/turingtec-agent-studio/es/solutions/aws-finops-guardrails-mcp/"}]}, {"@type": "SoftwareApplication", "name": "Auditor FinOps AWS y Tokens LLM (MCP)", "description": "Audita desperdicio en AWS (EBS, NAT Gateways, EIPs, RDS ocioso) y tokens Bedrock/OpenAI/Gemini en local por CLI o MCP en Claude/Cursor con parches Terraform automáticos.", "applicationCategory": "BusinessApplication", "operatingSystem": "Cross-Platform", "inLanguage": "es"}, {"@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿La herramienta sube mis credenciales o datos de AWS a la nube?", "acceptedAnswer": {"@type": "Answer", "text": "Nunca. Toda la auditoría corre 100% en tu máquina sobre snapshots JSON locales sin enviar telemetría a terceros."}}, {"@type": "Question", "name": "¿En cuánto tiempo se paga la licencia Pro de $49?", "acceptedAnswer": {"@type": "Answer", "text": "Con eliminar un solo NAT Gateway ocioso ($32.85/mes) o ajustar un agente de triaje a modelo Flash recuperas la inversión en días."}}]}]}</script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y8NYSKT483"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-Y8NYSKT483');
-    document.addEventListener('click', function(e){
-      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-      if(!a) return;
-      var h = a.getAttribute('href') || '';
-      if(h.includes('gumroad.com')) gtag('event', 'click_gumroad_checkout', {link_url: h});
-      else if(h.includes('amazon.com')) gtag('event', 'click_kdp_book', {link_url: h});
-      else if(h.includes('udemy.com')) gtag('event', 'click_udemy_course', {link_url: h});
-    });
-  </script>
 </head>
 <body class="ambient-bg">
   <header class="topbar">
@@ -93,13 +78,14 @@
         <div>
           <span class="tag tag-gold">Acceso Instantáneo · Sin Suscripción</span>
           <div style="margin-top:0.85rem; font-size:0.78rem; color:var(--muted); font-weight:700;">KIT SELF-HOSTED</div>
-          <div style="font-size:1.35rem; font-weight:800; margin:0.2rem 0 0.8rem;">$0 Open-Core / $49 Licencia Pro</div>
+          <div style="font-size:1.25rem; font-weight:800; margin:0.2rem 0 0.8rem;">$0 Open-Core / <span data-price-usd="49">$49</span> Licencia Pro</div>
           <div style="font-size:0.78rem; color:var(--muted); font-weight:700;">IMPLEMENTACIÓN LLAVE EN MANO</div>
-          <div style="font-size:1.15rem; font-weight:700; color:var(--live); margin:0.2rem 0 0.9rem;">$299 Auditoría FinOps en 48h</div>
+          <div style="font-size:1.1rem; font-weight:700; color:var(--live); margin:0.2rem 0 0.65rem;"><span data-price-usd="299">$299</span> Auditoría FinOps en 48h</div>
+          <div data-trm-badge style="font-size:0.72rem;color:var(--muted);margin-bottom:0.75rem;"></div>
         </div>
         <div style="display:flex; flex-direction:column; gap:0.55rem;">
           <a class="btn btn-primary" href="https://gabbler407.gumroad.com/" target="_blank" rel="noopener">Abrir Checkout en Gumroad →</a>
-          <a class="btn" href="https://turingagentes.com/?utm_source=agent-studio&amp;utm_medium=cta-card&amp;utm_campaign=finops-mcp-es" target="_blank" rel="noopener">Cotizar Piloto con IA en Vivo →</a>
+          <a class="btn" href="mailto:gabhack@gmail.com?subject=Auditor FinOps AWS y Tokens LLM (MCP)">Solicitar Piloto B2B</a>
         </div>
       </aside>
     </section>
@@ -145,7 +131,7 @@
       </div>
       <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
         <span>© 2026 TuringTec Agent Studio · Agentes IA B2B, Servidores MCP y FinOps AWS.</span>
-        <span>Actualizado 2026-11-27</span>
+        <span>Actualizado 2026-12-18</span>
       </div>
     </footer>
   </main>

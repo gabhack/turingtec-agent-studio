@@ -182,10 +182,11 @@
     const llmWaste = +(llmM * (3.0 - 0.8) + (llmM * 0.25) * (15.0 - 4.0)).toFixed(2);
     const totalMo = +(ebsWaste + natWaste + rdsWaste + llmWaste).toFixed(2);
 
+    const tp = window.TuringPricing;
     if ($("finTotal")) {
-      $("finTotal").textContent = IS_ES
-        ? `$${totalMo.toLocaleString("en-US", { minimumFractionDigits: 2 })}/mes ($${(totalMo * 12).toLocaleString("en-US", { maximumFractionDigits: 0 })}/año)`
-        : `$${totalMo.toLocaleString("en-US", { minimumFractionDigits: 2 })}/mo ($${(totalMo * 12).toLocaleString("en-US", { maximumFractionDigits: 0 })}/yr)`;
+      const mFmt = tp ? tp.format(totalMo) : `$${totalMo.toLocaleString("en-US", { minimumFractionDigits: 2 })}`;
+      const yFmt = tp ? tp.format(totalMo * 12) : `$${(totalMo * 12).toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
+      $("finTotal").textContent = IS_ES ? `${mFmt}/mes (${yFmt}/año)` : `${mFmt}/mo (${yFmt}/yr)`;
     }
     if ($("finOutput")) {
       const daysPayback = ((49 / Math.max(1, totalMo)) * 30).toFixed(1);
@@ -291,18 +292,29 @@ resource "aws_vpc_endpoint" "s3_gateway" {
     const recovered = Math.round(missed * 0.55);
     const monthlyRev = recovered * ticket;
     const paybackDays = Math.max(3, Math.round((690 / Math.max(1, monthlyRev)) * 30));
+    const tp = window.TuringPricing;
+    const revFmt = tp ? tp.format(monthlyRev) : `$${monthlyRev.toLocaleString("en-US")} USD`;
+    const p39 = tp ? tp.format(39) : "$39";
+    const p690 = tp ? tp.format(690) : "$690";
     if ($("clinicRoi")) {
       $("clinicRoi").innerHTML = IS_ES
         ? `<div style="font-size:0.84rem; color:var(--muted);">Recuperación conservadora del 55% (~<strong>${recovered} citas recuperadas/mes</strong>)</div>
-           <div class="tabular" style="font-size:1.55rem; font-weight:800; color:var(--live); margin:0.25rem 0;">+$${monthlyRev.toLocaleString("en-US")} USD / mes recuperados</div>
-           <div style="font-size:0.82rem; color:var(--muted);">El workflow n8n de <strong>$39</strong> se paga en &lt;1 día · El Piloto Llave en Mano de <strong>$690</strong> se paga en <strong>${paybackDays} días</strong>.</div>`
+           <div class="tabular" style="font-size:1.55rem; font-weight:800; color:var(--live); margin:0.25rem 0;">+${revFmt} / mes recuperados</div>
+           <div style="font-size:0.82rem; color:var(--muted);">El workflow n8n de <strong>${p39}</strong> se paga en &lt;1 día · El Piloto Llave en Mano de <strong>${p690}</strong> se paga en <strong>${paybackDays} días</strong>.</div>`
         : `<div style="font-size:0.84rem; color:var(--muted);">Conservative 55% recovery rate (~<strong>${recovered} saved visits/mo</strong>)</div>
-           <div class="tabular" style="font-size:1.55rem; font-weight:800; color:var(--live); margin:0.25rem 0;">+$${monthlyRev.toLocaleString("en-US")} USD / month recovered</div>
-           <div style="font-size:0.82rem; color:var(--muted);">The <strong>$39 n8n workflow</strong> pays back in &lt;1 day · The <strong>$690 7-Day Pilot</strong> pays back in <strong>${paybackDays} days</strong>.</div>`;
+           <div class="tabular" style="font-size:1.55rem; font-weight:800; color:var(--live); margin:0.25rem 0;">+${revFmt} / month recovered</div>
+           <div style="font-size:0.82rem; color:var(--muted);">The <strong>${p39} n8n workflow</strong> pays back in &lt;1 day · The <strong>${p690} 7-Day Pilot</strong> pays back in <strong>${paybackDays} days</strong>.</div>`;
     }
   }
   ["clMissed", "clTicket"].forEach((id) => {
     if ($(id)) $(id).addEventListener("input", renderClinicRoi);
   });
   renderClinicRoi();
+
+  if (window.TuringPricing) {
+    window.TuringPricing.onChange(() => {
+      runFinOps();
+      renderClinicRoi();
+    });
+  }
 })();

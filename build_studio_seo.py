@@ -14,9 +14,32 @@ from __future__ import annotations
 import datetime
 import html
 import json
+import re
 import textwrap
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+try:
+    from PIL import Image, ImageDraw, ImageFont
+except ImportError:
+    Image = ImageDraw = ImageFont = None
+
+
+def loc_usd(text: str) -> str:
+    """Wrap $XX / $XX-$YY / $XX+ USD prices in declarative TuringPricing spans."""
+    escaped = html.escape(str(text or ""), quote=True)
+    def repl_range(m):
+        a, b = m.group(1).replace(",", ""), m.group(2).replace(",", "")
+        plus = ' data-price-plus="true"' if m.group(3) else ""
+        return f'<span data-price-usd="{a}" data-price-usd-max="{b}"{plus}>{m.group(0)}</span>'
+    out = re.sub(r"\$(\d+(?:,\d{3})*(?:\.\d{1,2})?)[–-](\$\d+(?:,\d{3})*(?:\.\d{1,2})?)(\+?)", lambda m: repl_range(re.match(r"\$([\d.,]+)[–-]\$([\d.,]+)(\+?)", m.group(0))), escaped)
+    def repl_single(m):
+        raw = m.group(1).replace(",", "")
+        val = float(raw)
+        if val <= 0.05:
+            return m.group(0)
+        plus = ' data-price-plus="true"' if m.group(2) else ""
+        return f'<span data-price-usd="{raw}"{plus}>{m.group(0)}</span>'
+    out = re.sub(r'(?<!data-price-usd=")(?<!>)\$(\d+(?:,\d{3})*(?:\.\d{1,2})?)(\+?)(?!</span>)', repl_single, out)
+    return out
 
 ROOT = Path(__file__).resolve().parent
 BASE_URL = "https://gabhack.github.io/turingtec-agent-studio"
@@ -36,6 +59,8 @@ def esc(s: str) -> str:
 
 
 def make_og(out_path: Path, badge: str, title: str, subtitle: str, accent: tuple[int, int, int], lang: str = "en") -> None:
+    if Image is None:
+        return
     W, H = 1200, 630
     img = Image.new("RGB", (W, H), (7, 9, 15))
     draw = ImageDraw.Draw(img)
@@ -566,6 +591,7 @@ def render_head(title: str, desc: str, lang: str, rel_path: str, og_file: str, c
     }})();
   </script>
   <script src="https://gumroad.com/js/gumroad.js" defer></script>
+  <script src="{esc(css_href.replace('styles.css', 'turing-pricing.js'))}" defer></script>
   <script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>
 </head>"""
 
@@ -690,7 +716,7 @@ def build_home_html(lang: str) -> str:
             <p>{esc(s[lang]['card_desc'])}</p>
           </div>
           <div class="bento-foot">
-            <span>{esc(s[lang]['price_kit'].split('/')[0].strip())}</span>
+            <span>{loc_usd(s[lang]['price_kit'].split('/')[0].strip())}</span>
             <span>{'Ver arquitectura' if is_es else 'View architecture'} →</span>
           </div>
         </a>"""
@@ -756,7 +782,7 @@ def build_home_html(lang: str) -> str:
         </p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#sandboxes">{'Probar 4 Demos en Vivo ($0)' if is_es else 'Test 4 Live Demos ($0)'}</a>
-          <a class="btn" href="#pricing">{'Ver Kits ($39–$99) y Pilotos' if is_es else 'See Kits ($39–$99) & Pilots'}</a>
+          <a class="btn" href="#pricing">{'Ver Kits (<span data-price-usd="39" data-price-usd-max="99">$39–$99</span>) y Pilotos' if is_es else 'See Kits (<span data-price-usd="39" data-price-usd-max="99">$39–$99</span>) &amp; Pilots'}</a>
         </div>
         <div class="hero-micro">
           <span>✓ {'Sin registro para las demos' if is_es else 'No signup for live sandboxes'}</span>
@@ -1002,8 +1028,11 @@ def build_home_html(lang: str) -> str:
     <section id="pricing" class="section">
       <div class="section-header">
         <div class="section-kicker">{'// PRECIOS TRANSPARENTES · PAGO ÚNICO SIN SUSCRIPCIONES' if is_es else '// TRANSPARENT PRICING · PAY ONCE, OWN FOREVER'}</div>
-        <h2>{'Arranca con kits self-hosted ($39–$99) o delega el piloto en 7 días' if is_es else 'Start with self-hosted kits ($39–$99) or book a 7-day turnkey pilot'}</h2>
-        <p>{'Anclado frente a $3,500+/mes de nómina o agencias tradicionales. Entrega inmediata vía Gumroad (Merchant of Record global).' if is_es else 'Anchored against $3,500+/mo manual headcount or agency retainers. Instant delivery via Gumroad (global Merchant of Record).'}</p>
+        <h2>{'Arranca con kits self-hosted (<span data-price-usd="39" data-price-usd-max="99">$39–$99</span>) o delega el piloto en 7 días' if is_es else 'Start with self-hosted kits (<span data-price-usd="39" data-price-usd-max="99">$39–$99</span>) or book a 7-day turnkey pilot'}</h2>
+        <p>{'Anclado frente a <span data-price-usd="3500" data-price-plus="true">$3,500+</span>/mes de nómina o agencias tradicionales. Entrega inmediata vía Gumroad (Merchant of Record global).' if is_es else 'Anchored against <span data-price-usd="3500" data-price-plus="true">$3,500+</span>/mo manual headcount or agency retainers. Instant delivery via Gumroad (global Merchant of Record).'}</p>
+        <div style="margin-top:0.75rem;">
+          <div data-trm-badge data-trm-switcher="true" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.32);font-size:0.78rem;font-weight:600;"></div>
+        </div>
       </div>
 
       <div class="pricing-grid">
@@ -1011,10 +1040,11 @@ def build_home_html(lang: str) -> str:
           <div>
             <span class="tag tag-brand">{'Kits Individuales' if is_es else 'Single Packs'}</span>
             <h3 style="margin:0.55rem 0 0.2rem;">{'15 Workflows n8n o AWS FinOps Pro' if is_es else '15 n8n Workflows or AWS FinOps Pro'}</h3>
-            <div class="price-amount">$39–$49 <span>{'pago único' if is_es else 'one-time'}</span></div>
+            <div class="price-amount"><span data-price-usd="39" data-price-usd-max="49">$39–$49</span> <span>{'pago único' if is_es else 'one-time'}</span></div>
+            <div style="font-size:0.76rem;color:var(--muted);margin:-0.35rem 0 0.65rem;" data-price-ref-usd="39"></div>
             <ul class="check-list">
-              <li><strong>{'15 Flujos n8n ($39):' if is_es else '15 n8n Workflows ($39):'}</strong> {'Clínicas, Cotizador B2B, Facturas, FinOps + Docker.' if is_es else 'Clinics, B2B RFQ, Invoices, FinOps + Docker.'}</li>
-              <li><strong>{'AWS FinOps Guard Pro ($49):' if is_es else 'AWS FinOps Guard Pro ($49):'}</strong> {'Parches Terraform HCL + SARIF CI/CD + MCP.' if is_es else 'Terraform HCL patches + CI/CD SARIF + MCP.'}</li>
+              <li><strong>{'15 Flujos n8n (<span data-price-usd="39">$39</span>):' if is_es else '15 n8n Workflows (<span data-price-usd="39">$39</span>):'}</strong> {'Clínicas, Cotizador B2B, Facturas, FinOps + Docker.' if is_es else 'Clinics, B2B RFQ, Invoices, FinOps + Docker.'}</li>
+              <li><strong>{'AWS FinOps Guard Pro (<span data-price-usd="49">$49</span>):' if is_es else 'AWS FinOps Guard Pro (<span data-price-usd="49">$49</span>):'}</strong> {'Parches Terraform HCL + SARIF CI/CD + MCP.' if is_es else 'Terraform HCL patches + CI/CD SARIF + MCP.'}</li>
               <li>{'Código 100% BYOK sin rentas mensuales.' if is_es else '100% BYOK source code, zero monthly fees.'}</li>
             </ul>
           </div>
@@ -1025,7 +1055,8 @@ def build_home_html(lang: str) -> str:
           <div>
             <span class="tag tag-gold">{'Más Elegido · Ahorra 60%' if is_es else 'Most Popular · Save 60%'}</span>
             <h3 style="margin:0.55rem 0 0.2rem;">AI Agent Business-in-a-Box</h3>
-            <div class="price-amount">$99 <span>{'pago único · valor $245+' if is_es else 'one-time · $245+ value'}</span></div>
+            <div class="price-amount"><span data-price-usd="99">$99</span> <span>{'pago único · valor <span data-price-usd="245" data-price-plus="true">$245+</span>' if is_es else 'one-time · <span data-price-usd="245" data-price-plus="true">$245+</span> value'}</span></div>
+            <div style="font-size:0.76rem;color:var(--muted);margin:-0.35rem 0 0.65rem;" data-price-ref-usd="99"></div>
             <ul class="check-list">
               <li><strong>{'Los 15 Workflows n8n' if is_es else 'All 15 n8n AI Workflows'}</strong> + Docker Compose</li>
               <li><strong>{'4 Servidores MCP' if is_es else '4 Production MCP Servers'}</strong> (3 Apify PPE + AWS FinOps)</li>
@@ -1033,18 +1064,19 @@ def build_home_html(lang: str) -> str:
               <li><strong>{'Licencia Comercial White-Label' if is_es else 'Commercial White-Label Rights'}</strong> {'para clientes ilimitados.' if is_es else 'for unlimited client deployments.'}</li>
             </ul>
           </div>
-          <a class="btn btn-primary" href="{GUMROAD_STORE}" target="_blank" rel="noopener">{'Desbloquear Bóveda ($99) →' if is_es else 'Unlock All-Access Vault ($99) →'}</a>
+          <a class="btn btn-primary" href="{GUMROAD_STORE}" target="_blank" rel="noopener">{'Desbloquear Bóveda (<span data-price-usd="99">$99</span>) →' if is_es else 'Unlock All-Access Vault (<span data-price-usd="99">$99</span>) →'}</a>
         </article>
 
         <article class="price-card">
           <div>
             <span class="tag tag-live">{'Implementación Llave en Mano' if is_es else 'Done-For-You Pilot'}</span>
             <h3 style="margin:0.55rem 0 0.2rem;">{'Auditoría 48h o Piloto 7 Días' if is_es else '48h Audit or 7-Day Pilot'}</h3>
-            <div class="price-amount">$299–$690 <span>{'alcance fijo' if is_es else 'fixed scope'}</span></div>
+            <div class="price-amount"><span data-price-usd="299" data-price-usd-max="690">$299–$690</span> <span>{'alcance fijo' if is_es else 'fixed scope'}</span></div>
+            <div style="font-size:0.76rem;color:var(--muted);margin:-0.35rem 0 0.65rem;" data-price-ref-usd="690"></div>
             <ul class="check-list">
-              <li><strong>{'Auditoría AWS FinOps 48h ($299):' if is_es else '48h AWS FinOps Audit ($299):'}</strong> {'plan Terraform para recortar 25–60%.' if is_es else 'Terraform roadmap targeting 25–60% cuts.'}</li>
-              <li><strong>{'Piloto Vertical 7 Días ($690):' if is_es else '7-Day Vertical Pilot ($690):'}</strong> {'conectamos WhatsApp, ERP o Docs en tu cuenta.' if is_es else 'we wire WhatsApp, ERP, or Docs in your cloud.'}</li>
-              <li>{'Soporte opcional $297/mes solo si lo necesitas.' if is_es else 'Optional $297/mo care only if you want it.'}</li>
+              <li><strong>{'Auditoría AWS FinOps 48h (<span data-price-usd="299">$299</span>):' if is_es else '48h AWS FinOps Audit (<span data-price-usd="299">$299</span>):'}</strong> {'plan Terraform para recortar 25–60%.' if is_es else 'Terraform roadmap targeting 25–60% cuts.'}</li>
+              <li><strong>{'Piloto Vertical 7 Días (<span data-price-usd="690">$690</span>):' if is_es else '7-Day Vertical Pilot (<span data-price-usd="690">$690</span>):'}</strong> {'conectamos WhatsApp, ERP o Docs en tu cuenta.' if is_es else 'we wire WhatsApp, ERP, or Docs in your cloud.'}</li>
+              <li>{'Soporte opcional <span data-price-usd="297">$297</span>/mes solo si lo necesitas.' if is_es else 'Optional <span data-price-usd="297">$297</span>/mo care only if you want it.'}</li>
             </ul>
           </div>
           <a class="btn" href="mailto:gabhack@gmail.com?subject=TuringTec%20B2B%20Pilot%20%2F%20Audit&body={'Hola%20Gabriel%2C%20quiero%20agendar%20un%20Piloto%20o%20Auditor%C3%ADa%20FinOps.' if is_es else 'Hi%20Gabriel%2C%20I%20want%20to%20book%20a%20TuringTec%20Pilot%20or%20FinOps%20Audit.'}">{'Solicitar Piloto / Auditoría →' if is_es else 'Book Audit or Pilot →'}</a>
@@ -1144,9 +1176,10 @@ def build_solution_html(sol: dict, lang: str) -> str:
         <div>
           <span class="tag tag-gold">{'Acceso Instantáneo · Sin Suscripción' if is_es else 'Instant Access · No Subscription'}</span>
           <div style="margin-top:0.85rem; font-size:0.78rem; color:var(--muted); font-weight:700;">{'KIT SELF-HOSTED' if is_es else 'SELF-HOSTED KIT'}</div>
-          <div style="font-size:1.35rem; font-weight:800; margin:0.2rem 0 0.8rem;">{esc(d['price_kit'])}</div>
+          <div style="font-size:1.25rem; font-weight:800; margin:0.2rem 0 0.8rem;">{loc_usd(d['price_kit'])}</div>
           <div style="font-size:0.78rem; color:var(--muted); font-weight:700;">{'IMPLEMENTACIÓN LLAVE EN MANO' if is_es else 'TURNKEY DEPLOYMENT'}</div>
-          <div style="font-size:1.15rem; font-weight:700; color:var(--live); margin:0.2rem 0 0.9rem;">{esc(d['price_pilot'])}</div>
+          <div style="font-size:1.1rem; font-weight:700; color:var(--live); margin:0.2rem 0 0.65rem;">{loc_usd(d['price_pilot'])}</div>
+          <div data-trm-badge style="font-size:0.72rem;color:var(--muted);margin-bottom:0.75rem;"></div>
         </div>
         <div style="display:flex; flex-direction:column; gap:0.55rem;">
           <a class="btn btn-primary" href="{GUMROAD_STORE}" target="_blank" rel="noopener">{'Abrir Checkout en Gumroad →' if is_es else 'Checkout on Gumroad →'}</a>
