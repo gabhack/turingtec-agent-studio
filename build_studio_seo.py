@@ -44,7 +44,7 @@ def loc_usd(text: str) -> str:
 ROOT = Path(__file__).resolve().parent
 BASE_URL = "https://gabhack.github.io/turingtec-agent-studio"
 GUMROAD_STORE = "https://gabbler407.gumroad.com/"
-CLOUDCERT_URL = "https://gabhack.github.io/cloudcert-lab/"
+CLOUDCERT_URL = "https://gabrielnino.com/cloudcert-lab/"
 FINOPS_REPO = "https://github.com/gabhack/aws-finops-guard"
 APIFY_REPO = "https://github.com/gabhack/apify-cloud-mcp-suite"
 TODAY = datetime.date.today().isoformat()
@@ -1079,7 +1079,7 @@ def build_home_html(lang: str) -> str:
               <li>{'Soporte opcional <span data-price-usd="297">$297</span>/mes solo si lo necesitas.' if is_es else 'Optional <span data-price-usd="297">$297</span>/mo care only if you want it.'}</li>
             </ul>
           </div>
-          <a class="btn" href="mailto:gabhack@gmail.com?subject=TuringTec%20B2B%20Pilot%20%2F%20Audit&body={'Hola%20Gabriel%2C%20quiero%20agendar%20un%20Piloto%20o%20Auditor%C3%ADa%20FinOps.' if is_es else 'Hi%20Gabriel%2C%20I%20want%20to%20book%20a%20TuringTec%20Pilot%20or%20FinOps%20Audit.'}">{'Solicitar Piloto / Auditoría →' if is_es else 'Book Audit or Pilot →'}</a>
+          <a class="btn" href="mailto:gabriel@turingagentes.com?subject=TuringTec%20B2B%20Pilot%20%2F%20Audit&body={'Hola%20Gabriel%2C%20quiero%20agendar%20un%20Piloto%20o%20Auditor%C3%ADa%20FinOps.' if is_es else 'Hi%20Gabriel%2C%20I%20want%20to%20book%20a%20TuringTec%20Pilot%20or%20FinOps%20Audit.'}">{'Solicitar Piloto / Auditoría →' if is_es else 'Book Audit or Pilot →'}</a>
         </article>
       </div>
 
@@ -1183,7 +1183,7 @@ def build_solution_html(sol: dict, lang: str) -> str:
         </div>
         <div style="display:flex; flex-direction:column; gap:0.55rem;">
           <a class="btn btn-primary" href="{GUMROAD_STORE}" target="_blank" rel="noopener">{'Abrir Checkout en Gumroad →' if is_es else 'Checkout on Gumroad →'}</a>
-          <a class="btn" href="mailto:gabhack@gmail.com?subject={esc(d['short_title'])}">{'Solicitar Piloto B2B' if is_es else 'Book B2B Pilot'}</a>
+          <a class="btn" href="mailto:gabriel@turingagentes.com?subject={esc(d['short_title'])}">{'Solicitar Piloto B2B' if is_es else 'Book B2B Pilot'}</a>
         </div>
       </aside>
     </section>
@@ -1387,7 +1387,7 @@ def build_compare_calc_html_and_js(slug: str, d: dict, lang: str) -> tuple[str, 
             <div id="clPaybackLine" style="font-size:0.84rem; color:var(--muted); margin-bottom:0.85rem;"></div>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
               <a id="clCtaWorkflow" class="btn btn-primary" href="{GUMROAD_STORE}" target="_blank" rel="noopener">Get Workflow ($39)</a>
-              <a class="btn" href="mailto:gabhack@gmail.com?subject=ClinicFlow%207-Day%20Pilot">{'Reservar Piloto 7 Días ($690)' if is_es else 'Book 7-Day Pilot ($690)'}</a>
+              <a class="btn" href="mailto:gabriel@turingagentes.com?subject=ClinicFlow%207-Day%20Pilot">{'Reservar Piloto 7 Días ($690)' if is_es else 'Book 7-Day Pilot ($690)'}</a>
             </div>
           </div>
         </div>

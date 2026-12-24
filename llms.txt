@@ -5,7 +5,7 @@
 - Gumroad Official Store ($39–$99 Kits): https://gabbler407.gumroad.com/
 - Open-Core AWS FinOps CLI + MCP: https://github.com/gabhack/aws-finops-guard
 - Apify Dual-Mode MCP Suite: https://github.com/gabhack/apify-cloud-mcp-suite
-- CloudCert Lab Simulator: https://gabhack.github.io/cloudcert-lab/
+- CloudCert Lab Simulator: https://gabrielnino.com/cloudcert-lab/
 
 ## Vertical Solutions (EN & ES)
 - [Clinic WhatsApp & Voice Receptionist (EN)](https://gabhack.github.io/turingtec-agent-studio/solutions/clinic-whatsapp-voice-agent/) | [Español](https://gabhack.github.io/turingtec-agent-studio/es/solutions/clinic-whatsapp-voice-agent/)
